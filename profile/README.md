@@ -3,29 +3,42 @@
 </p>
 
 <p align="center">
-  Hosting for containers, repositories, databases, game servers and VPSes.<br>
+  Hosting for apps, databases, game servers, mail and VPSes, on our own hardware in Montréal.<br>
   Paid per resource, from a prepaid balance. No plan tiers.
 </p>
 
 <p align="center">
   <a href="https://www.bitqate.com">Website</a> ·
   <a href="https://portal.bitqate.com/register">Portal</a> ·
+  <a href="https://www.bitqate.com/docs">Docs</a> ·
+  <a href="https://www.bitqate.com/cli">CLI</a> ·
+  <a href="https://www.bitqate.com/news">News</a> ·
   <a href="https://status.bitqate.com">Status</a>
 </p>
 
 ---
 
-### What runs on BitQate
+### Deploy from your terminal
 
-| Deployment | What you get |
+```sh
+npm i -g @bitqate/cli     # or: uv tool install bitqate
+bitqate deploy
+```
+
+The CLI also reads an existing `fly.toml`, `render.yaml`, Railway config or Compose file.
+
+### Security
+
+Connections to BitQate and its nodes use post-quantum `X25519MLKEM768` key exchange.
+Container backups are encrypted with AES-256 on the node, with keys sealed by ML-KEM-1024 + X25519.
+Read [what is and isn't post-quantum yet](https://www.bitqate.com/news/post-quantum-by-default).
+
+### Open source
+
+| Repository | |
 | --- | --- |
-| **Docker image** | Any image from Docker Hub or GHCR, env vars, extra volume mounts |
-| **GitHub repository** | Continuous deploys on every commit, with guided Dockerfile setup |
-| **Database** | PostgreSQL, Redis, MySQL, MongoDB, each with its own management UI |
-| **Game server** | Minecraft, Valheim and other egg-based games |
-| **VPS** | Full virtual machine from an OS template |
-
-Every container gets a live browser console. Every deployment gets IPv6; IPv4 is optional.
+| [**cli**](https://github.com/bitqate/cli) | The `bitqate` command-line tool |
+| [**bast**](https://github.com/bitqate/bast) | Browse SSH hosts, sync cloud VMs, manage keys and connect from the terminal |
 
 ---
 
